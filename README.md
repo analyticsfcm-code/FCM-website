@@ -10,7 +10,7 @@ The FCM Analytics marketing site: a single static page with no build step.
 
 ## Before going live
 
-- **Contact email:** replace the placeholder `hello@fcmanalytics.co.uk` in `index.html`.
+- **Contact email:** replace the placeholder `hello@fcm-analytics.co.uk` in `index.html`.
 - **Enquiry form:** set `ENDPOINT` in the script at the bottom of `index.html` to a form service URL, such as Formspree. While it's empty, the form opens the visitor's email app instead.
 - **Tag Manager:** paste the GTM container snippet where the `ANALYTICS` comment sits in `<head>`. A successful enquiry pushes `{event: 'generate_lead', form_location, service}` to the dataLayer.
 - **Client logos:** get each client's permission before launch. Cambridge Advance Online still needs its logo file.
