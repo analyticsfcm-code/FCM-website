@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCM Analytics</title>
+<link rel="icon" href="brand/fcm-icon.svg" type="image/svg+xml">
+<meta name="claude:search" content="A lead generation website for FCM Analytics, an independent UK digital analytics consultancy offering Google Analytics implementation, Google Tag Manager, ad tagging, data visualisation, website build and design, website audits and conversion rate optimisation. Visitors use a top menu or a mobile burger menu to reach services, experience, advice and contact, read the services, see brands worked with and leave their email through an enquiry form. Royal blue, white and charcoal design with amber highlights with a rounded FCM Analytics logo with a rising bar chart mark, coral calls to action and an illustrated tracking dashboard.">
+<meta name="description" content="FCM Analytics: Google Analytics and GTM implementation, tagging, website build and design, website audits and CRO. 15 years' experience. Get in touch for a free consultation.">
+<!--
+  ANALYTICS: paste your Google Tag Manager container snippet here.
+  The enquiry form pushes {event: 'generate_lead', form_location, service} to the dataLayer on a successful submit.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1e23);--ink:light-dark(#2b2f36,#f1f2f4);--mute:light-dark(#575c66,#b4b8c0);--con:light-dark(#eceef2,#262a31);--con2:light-dark(#f5f6f8,#20242a);--line:light-dark(#2b2f36,#f1f2f4);--blue:light-dark(#1f4bd8,#7b98f7);--royal:#1f4bd8;--accent:#ff5a3c;--char:#2b2f36;--card:light-dark(#fff,#23272e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Montserrat,"Hanken Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.025em}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.015em}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:64ch}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.con{background:var(--con)}
+.inv{background:var(--char);color:#fff}
+.inv .mute{color:#c3c7cf}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--line);border-radius:999px;font-weight:600;font-size:16px;font-family:inherit;line-height:1;text-decoration:none;cursor:pointer;background:transparent;color:inherit}
+.btn.y{background:var(--accent);border-color:var(--accent);color:var(--char)}
+.btn.y:hover{background:#ff7259;border-color:#ff7259}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--con)}
+nav{display:flex;align-items:center;gap:24px;min-height:68px;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.logo svg{height:46px;width:auto}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;padding:12px 0}
+nav ul a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
+nav .btn{min-height:42px;padding:0 18px}
+nav .m-cta{display:none}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--con);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.burger span{transition:none}}
+@media(max-width:860px){
+  nav{position:relative;gap:12px}
+  .burger{display:flex}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--con);box-shadow:0 18px 30px -18px rgb(0 0 0/.35);padding:8px max(5vw,16px) 20px}
+  nav ul.open{display:flex}
+  nav ul a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid var(--con)}
+  nav .m-cta{display:block;margin-top:16px}
+  nav .m-cta a.btn{display:flex;width:100%;min-height:52px;border-bottom:0;font-size:17px}
+}
+@media(max-width:560px){nav .d-cta{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
+.lead{font-size:clamp(18px,1.6vw,21px);margin-top:22px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.stats li{border-top:4px solid var(--accent);padding-top:12px}
+.stats b{display:block;color:var(--blue);font-family:Montserrat,sans-serif;font-size:clamp(30px,3.4vw,42px);line-height:1;font-weight:700;letter-spacing:-.02em}
+.stats span{display:block;margin-top:6px;font-size:15px;color:var(--mute);line-height:1.35}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.box{background:var(--con);border-radius:20px;padding:clamp(20px,2.8vw,34px);color:var(--ink)}
+.box h2{font-size:clamp(24px,2.4vw,30px)}
+.box>p{margin:10px 0 20px;color:var(--mute);font-size:16px}
+form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:15px;font-weight:600}
+input,select,textarea{font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{min-height:96px;resize:vertical}
+form .btn{width:100%;min-height:54px;font-size:17px}
+.note{font-size:14px;color:var(--mute);margin:0}
+.ok{background:var(--bg);border-radius:12px;padding:18px;font-weight:500}
+
+.brands{padding-block:clamp(28px,4vw,44px)}
+.brands p{font-size:15px;color:var(--mute);margin:0 0 16px}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
+.logos img{max-height:46px;max-width:100%;width:auto}
+.logos li{background:#fff;color:#0d0d0d;border-radius:12px;padding:12px 18px;font-weight:600;font-size:16px;line-height:1.25;text-align:center;display:grid;place-items:center;min-height:76px}
+.logos li{flex:0 1 calc(25% - 8px)}
+.logos img[src*=sweet]{max-height:58px}
+@media(max-width:760px){.logos li{flex-basis:calc(50% - 5px)}}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.head p{margin:0}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:18px;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column}
+.card svg{width:52px;height:52px;margin-bottom:18px}
+.card h3{margin-bottom:10px}
+.card p{font-size:16px}
+.card ul{margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--con);list-style:none;display:grid;gap:7px;font-size:15px}
+.card li{padding-left:20px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.66em;width:10px;height:2px;background:var(--ink)}
+.svc-cta{display:flex;flex-direction:column;gap:18px;justify-content:center;background:var(--royal);color:#fff;border-radius:18px;padding:22px clamp(22px,2.4vw,30px)}
+.svc-cta .btn{background:var(--accent);color:var(--char);border-color:var(--accent)}
+.svc-cta p{margin:0;font-weight:600;font-size:24px;line-height:1.2}
+@media(max-width:1180px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.exp{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.res{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.res li{padding-left:34px;position:relative}
+.res li::before{content:"";position:absolute;left:0;top:.2em;width:22px;height:22px;border-radius:50%;background:var(--royal)}
+.res li::after{content:"";position:absolute;left:6px;top:calc(.2em + 6px);width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.art{background:var(--con);border-radius:20px;padding:clamp(14px,2.4vw,28px)}
+.art svg{display:block;width:100%;height:auto}
+@media(max-width:900px){.exp{grid-template-columns:minmax(0,1fr)}}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{padding:26px 24px 8px 0;border-top:2px solid #5a5f68;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-19px;left:0;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--char);border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:16px}
+.steps h3{margin:12px 0 8px}
+.steps p{font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+details{border-top:1px solid var(--con);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--con)}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:18px 36px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:10px}
+.advice-empty{border:2px dashed var(--con);border-radius:18px;padding:clamp(22px,3vw,36px)}
+.advice-empty p{margin:0;font-size:18px}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.end{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:860px){.end{grid-template-columns:minmax(0,1fr)}}
+.end .box{background:var(--bg)}
+.end input,.end select,.end textarea,.end .ok{background:var(--con2)}
+footer{padding:28px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header>
+<nav aria-label="Main">
+  <a class="logo" href="#top" aria-label="FCM Analytics home"><svg viewBox="0 0 356.0 125.9" aria-hidden="true"><rect x="0" y="75.5" width="24" height="50.3" rx="12.0" fill="var(--ink)"/><rect x="33" y="40.3" width="24" height="85.6" rx="12.0" fill="#FF5A3C"/><rect x="66" y="0.0" width="24" height="125.9" rx="12.0" fill="var(--blue)"/><g transform="translate(118.0 0)"><path fill="var(--blue)" d="M9.059999999999999 84.75Q4.68 84.75 2.775 83.445Q0.8700000000000001 82.14 0.43500000000000005 79.995Q0.0 77.85 0.0 75.53999999999999V9.900000000000006Q0.0 4.710000000000008 2.0549999999999997 2.760000000000005Q4.109999999999999 0.8100000000000023 9.42 0.8100000000000023H54.78Q57.17999999999999 0.8100000000000023 59.20499999999999 1.2600000000000051Q61.22999999999999 1.710000000000008 62.474999999999994 3.615000000000002Q63.72 5.519999999999996 63.72 10.019999999999996Q63.72 14.400000000000006 62.415 16.305000000000007Q61.11 18.210000000000008 59.025 18.645000000000003Q56.94 19.08 54.53999999999999 19.08H18.24V34.5H42.89999999999999Q45.3 34.5 47.16 34.905Q49.019999999999996 35.31 50.055 36.99Q51.09 38.67 51.09 42.63Q51.09 46.38 50.01 48.015Q48.92999999999999 49.65 47.06999999999999 49.995000000000005Q45.209999999999994 50.34 42.78 50.34H18.24V75.66Q18.24 77.97 17.79 80.055Q17.34 82.14 15.435 83.445Q13.530000000000001 84.75 9.059999999999999 84.75Z M114.24 85.62Q108.96 85.62 103.07999999999998 83.985Q97.19999999999999 82.35 91.54499999999999 78.975Q85.89 75.6 81.315 70.395Q76.74 65.19 74.025 58.155Q71.31 51.12 71.31 42.15Q71.31 33.480000000000004 74.025 26.67Q76.74 19.86 81.27 14.82Q85.8 9.780000000000001 91.455 6.524999999999999Q97.11 3.269999999999996 103.08 1.6499999999999986Q109.05 0.030000000000001137 114.50999999999999 0.0Q120.6 0.0 125.16 1.4100000000000037Q129.72 2.8200000000000074 132.58499999999998 4.365000000000002Q135.45 5.909999999999997 136.26 6.450000000000003Q138.42000000000002 7.829999999999998 140.34 9.509999999999998Q142.26 11.189999999999998 142.32 13.86Q142.38 15.329999999999998 141.81 16.740000000000002Q141.24 18.150000000000006 140.16 19.65Q138.24 22.380000000000003 136.485 23.64Q134.73 24.9 132.99 24.9Q131.55 24.9 130.26 24.18Q128.97 23.46 127.10999999999999 22.260000000000005Q126.3 21.690000000000005 124.71000000000001 20.805000000000003Q123.12 19.92 120.465 19.155Q117.81 18.39 113.75999999999999 18.39Q109.62 18.39 105.33 19.875Q101.03999999999999 21.36 97.47 24.36Q93.89999999999999 27.36 91.74 31.965Q89.58 36.57 89.58 42.75Q89.58 49.02 91.785 53.595Q93.99 58.17 97.56 61.17Q101.13 64.17 105.41999999999999 65.655Q109.71 67.14 113.75999999999999 67.14Q117.36 67.14 119.925 66.465Q122.49 65.78999999999999 124.395 64.755Q126.3 63.72 127.56 62.91Q128.88 62.010000000000005 130.26 61.290000000000006Q131.64 60.57 133.07999999999998 60.57Q134.82 60.57 136.53 61.905Q138.24 63.239999999999995 140.07 66.06Q141.14999999999998 67.71000000000001 141.71999999999997 69.19500000000001Q142.29 70.68 142.23 72.06Q142.17000000000002 74.64 140.25 76.275Q138.32999999999998 77.91 136.17000000000002 79.2Q135.26999999999998 79.71 132.52499999999998 81.315Q129.78 82.92 125.22 84.27000000000001Q120.66 85.62 114.24 85.62Z M159.32999999999998 84.66Q155.1 84.66 153.195 83.38499999999999Q151.29 82.11 150.825 80.00999999999999Q150.35999999999999 77.91 150.35999999999999 75.45V9.870000000000005Q150.35999999999999 7.590000000000003 150.825 5.565000000000005Q151.29 3.5400000000000063 153.20999999999998 2.220000000000006Q155.13 0.9000000000000057 159.57 0.9000000000000057Q162.66 0.9000000000000057 164.175 1.2900000000000063Q165.69 1.6800000000000068 166.44 2.3100000000000023Q167.19 2.9399999999999977 167.97 3.8400000000000034L195.0 40.26H193.26L220.32 3.8100000000000023Q221.33999999999997 2.6700000000000017 222.26999999999998 2.0700000000000003Q223.2 1.4699999999999989 224.73 1.1850000000000023Q226.26 0.9000000000000057 228.95999999999998 0.9000000000000057Q233.31 0.9000000000000057 235.215 2.220000000000006Q237.12 3.5400000000000063 237.585 5.640000000000008Q238.05 7.740000000000009 238.05 10.11V75.69Q238.05 77.94 237.585 80.025Q237.12 82.11 235.2 83.38499999999999Q233.27999999999997 84.66 228.83999999999997 84.66Q224.51999999999998 84.66 222.61499999999998 83.34Q220.70999999999998 82.02 220.24499999999998 79.875Q219.77999999999997 77.73 219.77999999999997 75.45V32.67L201.87 57.99Q201.42 58.56 200.57999999999998 59.55Q199.74 60.54 198.24 61.305Q196.74 62.07 194.13 62.07Q191.51999999999998 62.07 190.005 61.305Q188.49 60.54 187.66500000000002 59.595Q186.84 58.65 186.29999999999998 57.93L168.51 32.76V75.69Q168.51 77.94 168.045 80.025Q167.57999999999998 82.11 165.67499999999998 83.38499999999999Q163.76999999999998 84.66 159.32999999999998 84.66Z"/><path fill="var(--ink)" d="M21.606697674418605 123.466Q21.926697674418605 124.09 21.950697674418606 124.54599999999999Q21.974697674418607 125.002 21.678697674418608 125.346Q21.382697674418605 125.69 20.726697674418606 126.026Q19.702697674418605 126.506 19.134697674418604 126.282Q18.566697674418606 126.05799999999999 18.086697674418605 125.05L10.950697674418604 109.978L3.862697674418605 125.034Q3.366697674418605 126.026 2.7986976744186047 126.24199999999999Q2.2306976744186047 126.458 1.2066976744186046 125.994Q0.5506976744186046 125.69 0.25469767441860464 125.33Q-0.04130232558139535 124.97 0.006697674418604638 124.47399999999999Q0.054697674418604625 123.978 0.3906976744186046 123.29L9.190697674418605 104.95400000000001Q9.446697674418605 104.44200000000001 9.942697674418605 104.13Q10.438697674418606 103.818 10.982697674418604 103.818Q11.366697674418605 103.818 11.694697674418606 103.95400000000001Q12.022697674418605 104.09 12.294697674418606 104.346Q12.566697674418606 104.602 12.742697674418606 104.986ZM5.254697674418605 120.378 6.790697674418604 117.082H15.158697674418605L16.678697674418604 120.378Z M34.188110465116274 126.17Q33.340110465116275 126.17 32.94011046511628 125.898Q32.54011046511628 125.626 32.42011046511628 125.178Q32.300110465116276 124.73 32.300110465116276 124.202V105.658Q32.300110465116276 105.162 32.428110465116276 104.754Q32.55611046511628 104.346 32.98811046511628 104.09Q33.420110465116274 103.834 34.300110465116276 103.834Q35.24411046511628 103.834 35.612110465116274 104.03399999999999Q35.980110465116276 104.234 36.300110465116276 104.634L46.98811046511628 119.562V105.658Q46.98811046511628 105.162 47.11611046511628 104.754Q47.24411046511628 104.346 47.660110465116276 104.09Q48.07611046511627 103.834 48.95611046511628 103.834Q49.83611046511628 103.834 50.236110465116276 104.106Q50.636110465116275 104.378 50.74811046511628 104.826Q50.86011046511628 105.274 50.86011046511628 105.80199999999999V124.234Q50.86011046511628 124.746 50.724110465116276 125.186Q50.58811046511627 125.626 50.15611046511627 125.898Q49.724110465116276 126.17 48.82811046511628 126.17Q48.124110465116274 126.17 47.71611046511627 126.03399999999999Q47.30811046511627 125.898 46.98811046511628 125.482L36.15611046511628 110.57V124.234Q36.15611046511628 124.746 36.03611046511628 125.186Q35.916110465116276 125.626 35.50011046511628 125.898Q35.084110465116275 126.17 34.188110465116274 126.17Z M83.15352325581395 123.466Q83.47352325581394 124.09 83.49752325581395 124.54599999999999Q83.52152325581395 125.002 83.22552325581395 125.346Q82.92952325581395 125.69 82.27352325581396 126.026Q81.24952325581395 126.506 80.68152325581396 126.282Q80.11352325581396 126.05799999999999 79.63352325581396 125.05L72.49752325581395 109.978L65.40952325581395 125.034Q64.91352325581396 126.026 64.34552325581396 126.24199999999999Q63.77752325581395 126.458 62.75352325581395 125.994Q62.097523255813954 125.69 61.80152325581395 125.33Q61.50552325581395 124.97 61.55352325581395 124.47399999999999Q61.60152325581395 123.978 61.93752325581395 123.29L70.73752325581395 104.95400000000001Q70.99352325581395 104.44200000000001 71.48952325581395 104.13Q71.98552325581394 103.818 72.52952325581396 103.818Q72.91352325581396 103.818 73.24152325581395 103.95400000000001Q73.56952325581395 104.09 73.84152325581395 104.346Q74.11352325581396 104.602 74.28952325581395 104.986ZM66.80152325581395 120.378 68.33752325581395 117.082H76.70552325581394L78.22552325581395 120.378Z M96.05493604651163 126.18599999999999Q95.14293604651162 126.18599999999999 94.72693604651163 125.922Q94.31093604651163 125.658 94.19893604651162 125.21000000000001Q94.08693604651162 124.762 94.08693604651162 124.234V105.77Q94.08693604651162 105.226 94.19093604651162 104.786Q94.29493604651162 104.346 94.70293604651162 104.082Q95.11093604651163 103.818 96.02293604651162 103.818Q96.93493604651162 103.818 97.33493604651161 104.082Q97.73493604651162 104.346 97.84693604651162 104.786Q97.95893604651162 105.226 97.95893604651162 105.77V122.73H107.70293604651162Q108.18293604651163 122.73 108.56693604651163 122.81800000000001Q108.95093604651163 122.906 109.18293604651163 123.274Q109.41493604651163 123.642 109.41493604651163 124.442Q109.41493604651163 125.226 109.18293604651163 125.602Q108.95093604651163 125.978 108.57493604651162 126.082Q108.19893604651162 126.18599999999999 107.71893604651163 126.18599999999999Z M137.2603488372093 104.042Q138.1723488372093 104.682 138.26834883720932 105.25800000000001Q138.3643488372093 105.834 137.8203488372093 106.618L130.68434883720928 117.402V124.282Q130.68434883720928 124.81 130.5723488372093 125.25Q130.4603488372093 125.69 130.0523488372093 125.95400000000001Q129.6443488372093 126.218 128.7323488372093 126.218Q127.8203488372093 126.218 127.4123488372093 125.95400000000001Q127.00434883720929 125.69 126.8923488372093 125.23400000000001Q126.7803488372093 124.778 126.7803488372093 124.218V117.386L119.6123488372093 106.65Q119.0523488372093 105.85 119.1883488372093 105.26599999999999Q119.3243488372093 104.682 120.2203488372093 104.074Q120.87634883720929 103.626 121.3323488372093 103.53800000000001Q121.7883488372093 103.45 122.1723488372093 103.69800000000001Q122.5563488372093 103.946 122.9083488372093 104.538L128.68434883720928 113.658L134.5403488372093 104.538Q134.9243488372093 103.946 135.29234883720932 103.70599999999999Q135.6603488372093 103.466 136.1323488372093 103.54599999999999Q136.6043488372093 103.626 137.2603488372093 104.042Z M165.64976162790697 103.80199999999999Q166.129761627907 103.80199999999999 166.49776162790698 103.898Q166.86576162790698 103.994 167.08976162790697 104.354Q167.31376162790698 104.714 167.31376162790698 105.53Q167.31376162790698 106.314 167.08176162790699 106.68199999999999Q166.849761627907 107.05 166.465761627907 107.138Q166.08176162790699 107.226 165.60176162790697 107.226H159.71376162790696V124.282Q159.71376162790696 124.81 159.60176162790697 125.242Q159.48976162790697 125.674 159.08976162790697 125.93Q158.68976162790696 126.18599999999999 157.77776162790698 126.18599999999999Q156.89776162790696 126.18599999999999 156.48976162790697 125.922Q156.08176162790699 125.658 155.98576162790698 125.218Q155.88976162790698 124.778 155.88976162790698 124.25V107.226H149.93776162790698Q149.47376162790698 107.226 149.08976162790697 107.13Q148.70576162790698 107.03399999999999 148.47376162790698 106.67399999999999Q148.24176162790698 106.314 148.24176162790698 105.514Q148.24176162790698 104.714 148.46576162790697 104.354Q148.68976162790696 103.994 149.08176162790699 103.898Q149.47376162790698 103.80199999999999 149.92176162790696 103.80199999999999Z M180.19917441860466 126.18599999999999Q179.30317441860464 126.18599999999999 178.89517441860465 125.922Q178.48717441860464 125.658 178.38317441860465 125.202Q178.27917441860464 124.746 178.27917441860464 124.218V105.75399999999999Q178.27917441860464 105.226 178.39117441860463 104.786Q178.50317441860466 104.346 178.91117441860465 104.082Q179.31917441860463 103.818 180.23117441860464 103.818Q181.14317441860464 103.818 181.54317441860465 104.082Q181.94317441860466 104.346 182.04717441860464 104.786Q182.15117441860465 105.226 182.15117441860465 105.786V124.25Q182.15117441860465 124.778 182.03917441860466 125.218Q181.92717441860464 125.658 181.51917441860462 125.922Q181.11117441860463 126.18599999999999 180.19917441860466 126.18599999999999Z M204.6845872093023 126.33Q203.1165872093023 126.33 201.51658720930232 125.858Q199.9165872093023 125.386 198.4525872093023 124.44999999999999Q196.9885872093023 123.514 195.8445872093023 122.114Q194.7005872093023 120.714 194.0365872093023 118.882Q193.3725872093023 117.05 193.3725872093023 114.794Q193.3725872093023 112.602 194.0365872093023 110.826Q194.7005872093023 109.05 195.8365872093023 107.70599999999999Q196.9725872093023 106.362 198.4365872093023 105.458Q199.9005872093023 104.554 201.51658720930232 104.09Q203.1325872093023 103.626 204.7325872093023 103.61Q206.3485872093023 103.61 207.5325872093023 103.96199999999999Q208.7165872093023 104.314 209.4605872093023 104.70599999999999Q210.2045872093023 105.098 210.4445872093023 105.258Q210.9565872093023 105.578 211.4205872093023 105.97800000000001Q211.8845872093023 106.378 211.9165872093023 106.97Q211.9485872093023 107.338 211.8205872093023 107.642Q211.6925872093023 107.946 211.4685872093023 108.26599999999999Q211.0845872093023 108.826 210.7085872093023 109.082Q210.3325872093023 109.338 209.9485872093023 109.338Q209.5965872093023 109.338 209.2925872093023 109.146Q208.9885872093023 108.95400000000001 208.54058720930232 108.666Q208.3325872093023 108.52199999999999 207.8365872093023 108.258Q207.3405872093023 107.994 206.5325872093023 107.762Q205.7245872093023 107.53 204.5565872093023 107.53Q203.1805872093023 107.53 201.8685872093023 108.018Q200.5565872093023 108.506 199.51658720930232 109.45Q198.4765872093023 110.394 197.8685872093023 111.778Q197.26058720930232 113.162 197.26058720930232 114.954Q197.26058720930232 116.762 197.87658720930233 118.146Q198.49258720930231 119.53 199.5325872093023 120.474Q200.5725872093023 121.418 201.8845872093023 121.906Q203.1965872093023 122.394 204.5565872093023 122.394Q205.6445872093023 122.394 206.4365872093023 122.178Q207.2285872093023 121.962 207.7805872093023 121.666Q208.3325872093023 121.37 208.6205872093023 121.194Q208.9725872093023 120.97 209.2925872093023 120.77799999999999Q209.6125872093023 120.586 209.9645872093023 120.586Q210.3485872093023 120.586 210.7165872093023 120.85Q211.0845872093023 121.114 211.4525872093023 121.69Q211.6765872093023 122.026 211.80458720930233 122.354Q211.9325872093023 122.682 211.9005872093023 123.034Q211.8685872093023 123.61 211.4045872093023 124.00200000000001Q210.9405872093023 124.394 210.4285872093023 124.698Q210.1725872093023 124.842 209.4445872093023 125.25Q208.7165872093023 125.658 207.5325872093023 125.994Q206.3485872093023 126.33 204.6845872093023 126.33Z M230.146 126.49Q228.69 126.49 227.522 126.138Q226.35399999999998 125.786 225.474 125.24199999999999Q224.594 124.698 223.99399999999997 124.114Q223.39399999999998 123.53 223.106 123.066Q222.67399999999998 122.474 222.55399999999997 122.03399999999999Q222.434 121.594 222.642 121.162Q222.85 120.73 223.426 120.234Q224.00199999999998 119.738 224.498 119.72200000000001Q224.994 119.706 225.45 120.02600000000001Q225.90599999999998 120.346 226.35399999999998 120.906Q227.13799999999998 121.93 228.08999999999997 122.362Q229.042 122.794 230.018 122.794Q231.266 122.794 232.194 122.46600000000001Q233.12199999999999 122.138 233.642 121.46600000000001Q234.16199999999998 120.794 234.16199999999998 119.738Q234.16199999999998 118.874 233.642 118.306Q233.12199999999999 117.738 232.25 117.338Q231.378 116.938 230.314 116.602Q229.25 116.266 228.16199999999998 115.866Q227.378 115.594 226.618 115.226Q225.858 114.858 225.19400000000002 114.378Q224.53 113.898 224.034 113.24199999999999Q223.53799999999998 112.586 223.25799999999998 111.72200000000001Q222.97799999999998 110.858 222.97799999999998 109.722Q222.97799999999998 107.898 223.87399999999997 106.49799999999999Q224.76999999999998 105.098 226.36199999999997 104.28999999999999Q227.95399999999998 103.482 230.018 103.482Q231.32999999999998 103.482 232.37 103.72200000000001Q233.41 103.962 234.16199999999998 104.322Q234.914 104.682 235.402 105.05000000000001Q235.89 105.418 236.11399999999998 105.69Q236.85 106.41 236.93 106.914Q237.01 107.418 236.35399999999998 108.25Q235.682 109.098 235.058 109.178Q234.434 109.258 233.64999999999998 108.682Q233.154 108.154 232.634 107.818Q232.11399999999998 107.482 231.48999999999998 107.322Q230.86599999999999 107.162 229.986 107.162Q229.32999999999998 107.162 228.74599999999998 107.338Q228.16199999999998 107.514 227.738 107.85Q227.314 108.186 227.074 108.666Q226.834 109.146 226.834 109.75399999999999Q226.834 110.57 227.30599999999998 111.098Q227.778 111.626 228.57799999999997 111.97Q229.378 112.314 230.362 112.602Q231.346 112.89 232.386 113.21Q233.44199999999998 113.54599999999999 234.45799999999997 114.026Q235.474 114.506 236.274 115.226Q237.07399999999998 115.946 237.56199999999998 117.018Q238.04999999999998 118.09 238.04999999999998 119.642Q238.04999999999998 121.402 237.37 122.706Q236.69 124.01 235.538 124.84200000000001Q234.386 125.674 232.986 126.082Q231.58599999999998 126.49 230.146 126.49Z"/></g></svg></a>
+  <ul id="menu">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#advice">Advice</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="m-cta"><a class="btn y" href="#enquire">Free consultation</a></li>
+  </ul>
+  <a class="btn y d-cta" href="#enquire">Free consultation</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+</header>
+
+<main id="top">
+
+<section class="band">
+  <div class="in hero">
+    <div>
+      <h1>Websites that are built to convert, and tracked so you can prove it</h1>
+      <p class="lead">FCM Analytics sets up Google Analytics and tagging you can trust, builds and audits websites, and improves conversion rates, so you can advertise with confidence and see exactly what's working.</p>
+      <ul class="stats">
+        <li><b>15</b><span>years in digital marketing and analytics</span></li>
+        <li><b>6</b><span>years running FCM Analytics</span></li>
+        <li><b>10s</b><span>of websites set up, and many more tracked</span></li>
+      </ul>
+    </div>
+    <div class="box" id="enquire">
+      <h2>Get a free consultation</h2>
+      <p>Tell me what you need and I'll come back to you within two working days.</p>
+      <div data-form="hero"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band brands con" id="work" aria-label="Brands worked with">
+  <div class="in">
+    <p>Brands I've worked with</p>
+    <ul class="logos" id="logos"></ul>
+  </div>
+</section>
+
+<section class="band con" id="services" style="padding-top:clamp(24px,3vw,40px)">
+  <div class="in">
+    <div class="head">
+      <h2>Everything you need to measure and grow online</h2>
+      <p>Pick a single service or combine them. Most clients start with tracking or an audit, then move on to improving the site.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="in exp">
+    <div>
+      <h2>15 years of helping businesses grow online</h2>
+      <p class="mute" style="margin-top:22px">I'm Fraser, the founder of FCM Analytics. I've spent 15 years in digital marketing and analytics, and I've run FCM Analytics for the last 6, working with universities, healthcare, education, retail and technology brands.</p>
+      <p class="mute">You deal with me directly, from the first call to the final handover, with no account managers in between.</p>
+      <ul class="res">
+        <li>Set up tens of websites and tracked many more</li>
+        <li>Increased conversion rates through testing and better page design</li>
+        <li>Enabled businesses to advertise with accurate conversion tracking, and measure what their spend returns</li>
+      </ul>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 640 500" font-family="Hanken Grotesk, system-ui, sans-serif">
+        <rect x="22" y="30" width="600" height="360" rx="16" fill="#0d0d0d" opacity=".12"/>
+        <rect x="10" y="16" width="600" height="360" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M10 32a16 16 0 0 1 16-16h568a16 16 0 0 1 16 16v20H10z" fill="var(--con2)"/>
+        <line x1="10" y1="52" x2="610" y2="52" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="34" cy="34" r="6" fill="var(--line)"/><circle cx="54" cy="34" r="6" fill="var(--line)" opacity=".55"/><circle cx="74" cy="34" r="6" fill="var(--line)" opacity=".3"/>
+        <rect x="110" y="25" width="300" height="18" rx="9" fill="var(--card)"/>
+        <text x="124" y="38" font-size="12" fill="var(--mute)">yoursite.co.uk/landing-page</text>
+        <text x="34" y="84" font-size="14" font-weight="700" fill="var(--ink)">Variant A</text>
+        <rect x="34" y="96" width="262" height="186" rx="10" fill="var(--con2)"/>
+        <rect x="52" y="114" width="150" height="14" rx="4" fill="var(--ink)" opacity=".85"/>
+        <rect x="52" y="136" width="200" height="8" rx="4" fill="var(--ink)" opacity=".25"/>
+        <rect x="52" y="150" width="180" height="8" rx="4" fill="var(--ink)" opacity=".25"/>
+        <rect x="52" y="172" width="226" height="64" rx="6" fill="var(--con)"/>
+        <path d="M60 228l40-30 30 18 40-32 48 44z" fill="var(--ink)" opacity=".18"/>
+        <rect x="52" y="248" width="96" height="22" rx="11" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <text x="324" y="84" font-size="14" font-weight="700" fill="var(--ink)">Variant B</text>
+        <rect x="324" y="96" width="262" height="186" rx="10" fill="var(--con2)" stroke="var(--ink)" stroke-width="2.5"/>
+        <rect x="342" y="114" width="180" height="16" rx="4" fill="var(--ink)" opacity=".85"/>
+        <rect x="342" y="138" width="210" height="8" rx="4" fill="var(--ink)" opacity=".25"/>
+        <rect x="342" y="158" width="128" height="30" rx="15" fill="#ff5a3c"/>
+        <text x="406" y="178" font-size="12" font-weight="700" text-anchor="middle" fill="#2b2f36">Get a quote</text>
+        <rect x="342" y="200" width="70" height="62" rx="6" fill="var(--con)"/>
+        <rect x="420" y="200" width="70" height="62" rx="6" fill="var(--con)"/>
+        <rect x="498" y="200" width="70" height="62" rx="6" fill="var(--con)"/>
+        <circle cx="572" cy="96" r="15" fill="var(--ink)"/>
+        <path d="M565 96l5 5 9-10" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="34" y="314" font-size="14" font-weight="700" fill="var(--ink)">Conversion funnel</text>
+        <g font-size="12" fill="var(--mute)">
+          <rect x="180" y="300" width="406" height="12" rx="6" fill="var(--blue)"/>
+          <rect x="180" y="320" width="280" height="12" rx="6" fill="var(--ink)" opacity=".6"/>
+          <rect x="180" y="340" width="160" height="12" rx="6" fill="var(--accent)"/>
+          <text x="34" y="331">Sessions › Views</text>
+          <text x="34" y="351">› Enquiries</text>
+        </g>
+        <rect x="308" y="360" width="326" height="134" rx="14" fill="#0d0d0d" opacity=".14"/>
+        <rect x="300" y="352" width="326" height="134" rx="14" fill="var(--char)"/>
+        <text x="322" y="382" font-size="14" font-weight="700" fill="#fff">Tags firing</text>
+        <g font-size="13" fill="#fff">
+          <circle cx="330" cy="405" r="5" fill="#fff"/><text x="344" y="410">GA4 configuration</text><text x="604" y="410" text-anchor="end" opacity=".7">All pages</text>
+          <circle cx="330" cy="430" r="5" fill="#fff"/><text x="344" y="435">Google Ads conversion</text><text x="604" y="435" text-anchor="end" opacity=".7">Form submit</text>
+          <circle cx="330" cy="455" r="5" fill="#fff"/><text x="344" y="460">Meta pixel lead</text><text x="604" y="460" text-anchor="end" opacity=".7">Form submit</text>
+        </g>
+        <rect x="34" y="400" width="232" height="58" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+        <text x="50" y="424" font-size="13" font-weight="700" fill="var(--ink)">Consent mode</text>
+        <text x="50" y="444" font-size="12" fill="var(--mute)">Tags respect the visitor's choice</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band inv" id="process">
+  <div class="in">
+    <div class="head">
+      <h2>How it works</h2>
+      <p class="mute">Simple, transparent and with a fixed quote before any work starts.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Free consultation</h3><p class="mute">A short call about your website, your goals and what's getting in the way.</p></li>
+      <li><h3>Audit and plan</h3><p class="mute">A review of your site and tracking, and a written plan with priorities and a fixed quote.</p></li>
+      <li><h3>Build and implement</h3><p class="mute">The site, tags or tests are built and checked, with progress shared as it happens.</p></li>
+      <li><h3>Measure and improve</h3><p class="mute">Results are reported against the plan, everything is documented, and next steps are agreed.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in two">
+    <div>
+      <h2>Common questions</h2>
+      <p class="mute" style="margin-top:18px">Something else on your mind? <a href="#enquire">Send a quick enquiry</a>.</p>
+    </div>
+    <div>
+      <details open><summary>Do you work with small businesses?</summary><p>Yes. Clients range from small independent businesses to universities and national brands. Every project is scoped to fit your size and budget.</p></details>
+      <details><summary>Can you fix tracking someone else set up?</summary><p>Yes. Many projects start with an audit of an existing Google Analytics property and Tag Manager container, followed by a clean-up so the numbers can be trusted again.</p></details>
+      <details><summary>Do you handle cookie consent?</summary><p>Tags are set up to respect your cookie banner and Google Consent Mode, so data is collected in line with UK GDPR and PECR.</p></details>
+      <details><summary>Can you build my website and track it?</summary><p>Yes. Building a new site with analytics and conversion tracking designed in from day one is the best way to start, and saves fixing things later.</p></details>
+      <details><summary>Where are you based?</summary><p>In the UK. Most work is done remotely, and meetings in person can be arranged.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="advice" style="padding-top:0">
+  <div class="in">
+    <div class="head">
+      <h2>Advice</h2>
+      <p class="mute">Practical guides on analytics, tagging and conversion rate optimisation are on the way.</p>
+    </div>
+    <div class="advice-empty">
+      <p>The first articles are being written now. Want to know when they're live, or have a question you'd like answered? <a href="#enquire">Get in touch</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band con" id="contact">
+  <div class="in end">
+    <div>
+      <h2>Ready to get more from your website?</h2>
+      <p class="mute" style="margin-top:20px">Leave your details and I'll be in touch to arrange a free, no-obligation consultation.</p>
+      <p class="mute">Prefer email? <a href="mailto:hello@fcmanalytics.co.uk">hello@fcmanalytics.co.uk</a></p>
+    </div>
+    <div class="box">
+      <h2>Request a call back</h2>
+      <p>It takes less than a minute.</p>
+      <div data-form="footer"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="yr">2026</span> FCM Analytics</span>
+    <span class="mute">Analytics · Tagging · Dashboards · Website build · Audits · CRO</span>
+  </div>
+</footer>
+
+<script>
+{
+  // Where enquiries go. Set ENDPOINT to a form service URL (e.g. Formspree) to receive
+  // submissions directly; while it's empty the form opens the visitor's email app instead.
+  const ENDPOINT = '';
+  const TO = 'hello@fcmanalytics.co.uk';
+
+  // Client logos: put each image in a logos/ folder next to this file and add its file name
+  // below (e.g. logo:'newman.svg'). Brands without a logo show their name instead.
+  const brands = [
+    {n:'Judge Business School, University of Cambridge', logo:'judge-business-school.png'},
+    {n:'Cambridge XYZ', logo:'cambridge-xyz.png'},
+    {n:'The Learning People', logo:'learning-people.svg'},
+    {n:'My Health Clinic', logo:'myhealthcare-clinic.png'},
+    {n:'Cambridge Advance Online', logo:''},
+    {n:'Sweet Cheeks', logo:'sweet-cheeks.png'},
+    {n:'Breeze eSIM', logo:'breeze.png', dark:'#14272f'}
+  ];
+  document.getElementById('logos').innerHTML = brands.map(b => `<li${b.dark ? ` style="background:${b.dark}"` : ''}>${b.logo ? `<img src="logos/${b.logo}" alt="${b.n}" loading="lazy">` : b.n}</li>`).join('');
+
+  const services = [
+    {t:'Google Analytics implementation', d:'A GA4 setup that matches how your business makes money, with the right events, conversions and reports from day one.', l:['GA4 properties and data streams','Key events and ecommerce tracking','Cross-domain and server-side tagging'], i:'<rect x="12" y="15" width="28" height="22" rx="3" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M17 31l6-6 5 4 8-8" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+    {t:'Google Tag Manager', d:'Clean, documented GTM containers that your team can understand, and that don\'t need a developer every time you change something.', l:['New container builds','Audits and clean-ups of existing containers','Consent Mode integration'], i:'<path d="M26 11l14 8v16l-14 8-14-8V19z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 27l4 4 8-8" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+    {t:'Ad and conversion tagging', d:'Accurate conversion tags so your ad platforms optimise for real enquiries and sales, and you can see what your spend returns.', l:['Google Ads and Microsoft Ads','Meta, LinkedIn and TikTok','Offline and lead conversions'], i:'<path d="M14 14h14l12 12-14 14-12-12z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="21" r="3" fill="var(--ink)"/>'},
+    {t:'Data visualisation', d:'Dashboards that put the numbers that matter in one place, so your team can see performance at a glance instead of digging through reports.', l:['Looker Studio dashboards','GA4, ads, CRM and BigQuery data combined','Automated weekly and monthly reporting'], i:'<path d="M12 40V12M12 40h28" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><rect x="17" y="28" width="5" height="9" rx="1" fill="var(--ink)"/><rect x="25" y="21" width="5" height="16" rx="1" fill="var(--ink)"/><rect x="33" y="15" width="5" height="22" rx="1" fill="var(--ink)"/>'},
+    {t:'Website build and design', d:'Fast, modern websites designed around a clear goal, with tracking and conversion in mind from the very first page.', l:['Lead generation and brochure sites','Landing pages for campaigns','Tracking built in at launch'], i:'<rect x="10" y="13" width="32" height="26" rx="3" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M10 20h32" stroke="var(--ink)" stroke-width="2.5"/><rect x="15" y="25" width="10" height="9" rx="1.5" fill="var(--ink)"/><path d="M29 26h8M29 31h6" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>'},
+    {t:'Website audits', d:'An independent review of what\'s holding your website back, with a prioritised list of fixes rather than a long, unread report.', l:['SEO: technical and on-page','UX: journeys, forms and pages','Channel mix: where your traffic and leads come from'], i:'<circle cx="23" cy="23" r="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M30.5 30.5l9 9" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>'},
+    {t:'Conversion rate optimisation', d:'Turn more of the visitors you already have into enquiries and sales, with changes based on evidence rather than opinion.', l:['Landing page feedback and design','A/B test planning, build and QA','Test analysis in plain English'], i:'<rect x="10" y="14" width="14" height="24" rx="3" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="28" y="14" width="14" height="24" rx="3" fill="var(--ink)"/><text x="17" y="30.5" font-size="11" font-weight="700" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif">A</text><text x="35" y="30.5" font-size="11" font-weight="700" text-anchor="middle" fill="var(--bg)" font-family="system-ui,sans-serif">B</text>'}
+  ];
+  document.getElementById('svc').innerHTML = services.map(s => `<article class="card"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="13" fill="var(--con)"/>${s.i}</svg><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('') +
+    '<div class="card svc-cta"><p>Not sure which service you need?</p><a class="btn y" href="#enquire" style="align-self:flex-start">Let\'s talk</a></div>';
+
+  const opts = ['Google Analytics implementation','Google Tag Manager','Ad and conversion tagging','Data visualisation','Website build and design','Website audit','Conversion rate optimisation','Not sure yet'];
+  const formHTML = p => `<form id="${p}-form" novalidate>
+    <div class="row">
+      <label for="${p}-name">Name<input id="${p}-name" name="name" autocomplete="name" required></label>
+      <label for="${p}-email">Work email<input id="${p}-email" name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label for="${p}-svc">What do you need help with?<select id="${p}-svc" name="service">${opts.map(o => `<option>${o}</option>`).join('')}</select></label>
+    <label for="${p}-msg">Anything else? (optional)<textarea id="${p}-msg" name="message"></textarea></label>
+    <button class="btn y" type="submit">Get my free consultation</button>
+    <p class="note" id="${p}-err" role="status">No obligation. Your details are only used to reply to your enquiry.</p>
+  </form>`;
+
+  window.dataLayer = window.dataLayer || [];
+  const valid = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+  for (const el of document.querySelectorAll('[data-form]')) {
+    const p = el.dataset.form;
+    el.innerHTML = formHTML(p);
+    document.getElementById(p + '-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = id => document.getElementById(`${p}-${id}`).value.trim();
+      const err = document.getElementById(p + '-err');
+      if (!v('name') || !valid(v('email'))) { err.textContent = 'Please add your name and a valid email address.'; return; }
+      const data = {name:v('name'), email:v('email'), service:v('svc'), message:v('msg'), page:location.pathname, form:p};
+      const done = () => {
+        window.dataLayer.push({event:'generate_lead', form_location:p, service:data.service});
+        el.innerHTML = '<div class="ok" role="status"></div>';
+        el.firstChild.textContent = `Thanks ${data.name}, your enquiry is on its way. I'll reply to ${data.email} within two working days.`;
+      };
+      if (ENDPOINT) {
+        try {
+          const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
+          if (!r.ok) throw 0;
+          done();
+        } catch { err.textContent = `Sorry, that didn't send. Please email ${TO}.`; }
+      } else {
+        const body = `Name: ${data.name}\nEmail: ${data.email}\nService: ${data.service}\n\n${data.message}`;
+        location.href = `mailto:${TO}?subject=${encodeURIComponent('Website enquiry: ' + data.service)}&body=${encodeURIComponent(body)}`;
+        err.textContent = `Your email app should open with the enquiry ready to send. If it doesn't, email ${TO}.`;
+      }
+    });
+  }
+  const bg = document.getElementById('burger'), menu = document.getElementById('menu');
+  const setMenu = open => { menu.classList.toggle('open', open); bg.setAttribute('aria-expanded', open); bg.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  bg.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); bg.focus(); } });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
