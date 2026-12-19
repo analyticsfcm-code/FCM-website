@@ -101,18 +101,7 @@ form .btn{width:100%;min-height:54px;font-size:17px}
 .head p{margin:0}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.svc-nav{display:none}
-@media(max-width:640px){
-  .svc{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 12px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .svc::-webkit-scrollbar{display:none}
-  .svc>*{flex:0 0 84%;scroll-snap-align:start}
-  .svc-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
-  .svc-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
-  .svc-nav button:disabled{opacity:.3;cursor:default}
-  .svc-dots{display:flex;gap:6px}
-  .svc-dots span{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.25}
-  .svc-dots span.on{opacity:1;background:var(--royal)}
-}
+@media(max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border-radius:18px;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column}
 .card svg{width:52px;height:52px;margin-bottom:18px}
 .card h3{margin-bottom:10px}
@@ -212,8 +201,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
       <h2>Everything you need to measure and grow online</h2>
       <p>Pick a single service or combine them. Most clients start with tracking or an audit, then move on to improving the site.</p>
     </div>
-    <div class="svc" id="svc" tabindex="0" aria-label="Services, swipe for more"></div>
-    <div class="svc-nav"><button type="button" id="svc-prev" aria-label="Previous service">&#8592;</button><div class="svc-dots" id="svc-dots" aria-hidden="true"></div><button type="button" id="svc-next" aria-label="Next service">&#8594;</button></div>
+    <div class="svc" id="svc"></div>
   </div>
 </section>
 
@@ -379,20 +367,6 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
   ];
   document.getElementById('svc').innerHTML = services.map(s => `<article class="card"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="13" fill="var(--con)"/>${s.i}</svg><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('') +
     '<div class="card svc-cta"><p>Not sure which service you need?</p><a class="btn y" href="#enquire" style="align-self:flex-start">Let\'s talk</a></div>';
-
-  {
-    const row = document.getElementById('svc'), prev = document.getElementById('svc-prev'), next = document.getElementById('svc-next'), dots = document.getElementById('svc-dots');
-    const items = [...row.children];
-    dots.innerHTML = items.map(() => '<span></span>').join('');
-    const idx = () => { const x = row.scrollLeft; let best = 0, d = Infinity; items.forEach((el, i) => { const dd = Math.abs(el.offsetLeft - row.firstElementChild.offsetLeft - x); if (dd < d) { d = dd; best = i; } }); return best; };
-    const update = () => { const i = idx(); [...dots.children].forEach((s, j) => s.classList.toggle('on', j === i)); prev.disabled = i === 0; next.disabled = i === items.length - 1; };
-    const go = i => items[Math.max(0, Math.min(items.length - 1, i))].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'start'});
-    prev.addEventListener('click', () => go(idx() - 1));
-    next.addEventListener('click', () => go(idx() + 1));
-    row.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
-    let t; row.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, {passive: true});
-    update();
-  }
 
   const opts = ['Google Analytics implementation','Google Tag Manager','Ad and conversion tagging','Data visualisation','Website build and design','Website audit','Conversion rate optimisation','Not sure yet'];
   const formHTML = p => `<form id="${p}-form" novalidate>
